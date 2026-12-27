@@ -1,105 +1,39 @@
-<!doctype html>
-<html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f9fc">
-<title>Croplyst | Free application photo studio</title>
-<meta property="og:title" content="Croplyst | Free application photo studio">
-<meta property="og:description" content="Read the upload rules from a screenshot and prepare a photo in your browser. No account needed.">
+
+<!-- Search Engine Optimization -->
+<title>Croplyst - Free AI Photo Resizer and Compressor</title>
+
+<meta name="description" content="Croplyst is a free AI-powered photo preparation tool. Resize, crop and compress photos for job applications, exams and online forms. Read photo requirements from screenshots using OCR.">
+
+<meta name="author" content="MD Hasnain">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://croplyst.vercel.app/">
+
+<!-- Open Graph - Social Media Preview -->
+<meta property="og:title" content="Croplyst - Free AI Photo Resizer and Compressor">
+<meta property="og:description" content="Read upload requirements from screenshots, resize and compress photos for free. No registration required.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Croplyst">
-<meta property="og:url" content="https://croplyst.dicedarena64.chatgpt.site/">
-<meta property="og:image" content="https://croplyst.dicedarena64.chatgpt.site/preview.png">
+<meta property="og:url" content="https://croplyst.vercel.app/">
+<meta property="og:image" content="https://croplyst.vercel.app/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Croplyst photo studio with a sample portrait, crop guides and photo size requirements">
+
+<!-- Twitter Preview -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Prepare a photo for job applications, exams and online forms. Read specifications from a screenshot, crop to size and export a JPG or PNG on your device.">
+<meta name="twitter:title" content="Croplyst - Free AI Photo Resizer and Compressor">
+<meta name="twitter:description" content="Resize, crop and compress application photos for free using Croplyst.">
+<meta name="twitter:image" content="https://croplyst.vercel.app/preview.png">
+
+<!-- Website Resources -->
 <link rel="icon" href="brand.svg">
 <link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="studio.mjs"></script>
 </head>
-<body>
-<header><div class="wrap nav">
-<a class="brand" href="./" aria-label="Croplyst"><img src="brand.svg" alt="" width="35" height="35">Croplyst</a>
-<nav>
-<button id="home" data-t="studio" aria-current="page">Photo studio</button>
-<button class="library" data-t="library">Size library</button>
-<button id="guide" data-t="how">How it works</button>
-</nav>
-<div class="lang"><i data-i="Globe"></i><select id="language" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="hi">हिन्दी</option></select><i data-i="ChevronDown"></i></div>
-</div></header>
-<main class="wrap">
-<div class="heading">
-<div><h1 data-t="studio">Photo studio</h1><p data-t="intro">Read upload rules, crop your photo and meet the file size limit for free.</p></div>
-<button class="primary upload" id="upload"><i data-i="Upload"></i><span data-t="upload">Upload photo</span></button>
-<input type="file" id="file" hidden accept="image/png,image/jpeg,image/webp">
-</div>
-<div class="layout">
-<section id="editor" aria-label="Editor">
-<div class="artboard" id="board">
-<canvas id="stage" role="img" tabindex="0" aria-label="Crop preview"></canvas>
-<div id="crop" aria-hidden="true"><div class="grid"></div><b></b><b></b><b></b><b></b></div>
-<div class="tag" id="sample"><i data-i="Image"></i><span data-t="sample">Sample photo</span></div>
-<button id="clear" class="float" data-tip="clear" hidden><i data-i="Trash2"></i></button>
-<button id="expand" class="float" data-tip="expand"><i data-i="Maximize"></i></button>
-<div class="dropTarget"><i data-i="ImagePlus"></i><span data-t="drop">Drop your photo here</span></div>
-</div>
-<div class="toolbar">
-<div class="zoom">
-<button data-tip="out" id="out"><i data-i="ZoomOut"></i></button>
-<input type="range" id="zoom" min="100" max="300" step="1" value="115" aria-label="Zoom">
-<button data-tip="in" id="in"><i data-i="ZoomIn"></i></button>
-<output for="zoom" id="zoomVal">115%</output>
-</div>
-<div class="tools">
-<button data-tip="rotate" id="rotate"><i data-i="RotateCw"></i></button>
-<button data-tip="flip" id="flip" aria-pressed="false"><i data-i="FlipHorizontal2"></i></button>
-<button data-tip="grid" id="grid" aria-pressed="false"><i data-i="Grid3X3"></i></button>
-<span class="divider"></span>
-<button data-tip="resetView" id="resetView"><i data-i="RotateCcw"></i></button>
-</div>
-</div>
-</section>
-<section class="settings" id="settings">
-<div class="row"><h2 data-t="settings">Output settings</h2><button class="textBtn" id="reset"><i data-i="RotateCcw"></i><span data-t="reset">Reset</span></button></div>
-<button class="ai" id="scan">
-<span class="stars"><svg viewBox="0 0 36 36" width="31" height="31" fill="currentColor" aria-hidden="true"><path d="M15 5c.8 0 1.2.5 1.4 1.4 1.7 8.2 3.2 10 11.1 11.8 1.5.4 1.5 2.3 0 2.7-7.9 1.8-9.4 3.6-11.1 11.6-.3 1.6-2.5 1.6-2.8 0C12 24.3 10.3 22.7 2.7 21c-1.7-.4-1.7-2.4 0-2.8C10.3 16.4 12 14.6 13.6 6.4 13.8 5.5 14.2 5 15 5Z"/><path d="M27 1c.5 0 .8.4.9.9.7 3.8 1.9 5 5.2 5.7 1.1.2 1.1 1.5 0 1.8-3.3.7-4.5 1.9-5.2 5.5-.2 1-1.6 1-1.8 0-.7-3.6-2-4.8-5.4-5.5-1.1-.3-1.1-1.6 0-1.8 3.4-.7 4.7-1.9 5.4-5.7.1-.5.4-.9.9-.9Z"/></svg></span>
-<span><strong data-t="scan">Read requirements with AI</strong><small data-t="scanHint">Upload a screenshot or paste text</small></span>
-<i data-i="ChevronRight"></i>
-</button>
-<div class="fields">
-<div>
-<div class="labelRow row"><div class="label" data-t="dimensions">Dimensions</div><button class="textBtn blue library"><i data-i="LayoutGrid"></i><span data-t="presets">Presets</span></button></div>
-<div class="dimensions">
-<div class="field"><input inputmode="decimal" type="number" min="0.01" step="any" id="width" value="35" data-tip="width"></div>
-<span class="times">×</span>
-<div class="field"><input inputmode="decimal" type="number" min="0.01" step="any" id="height" value="45" data-tip="height"></div>
-<div class="field select"><select id="unit" data-tip="unit"><option>mm</option><option>cm</option><option>in</option><option>px</option></select><i data-i="ChevronDown"></i></div>
-</div></div>
-<div class="pair">
-<div><label for="dpi" data-t="resolution">Resolution</label><div class="field"><input type="number" min="1" max="2400" inputmode="numeric" id="dpi" value="300"><span>DPI</span></div></div>
-<div><label for="limit" data-t="limit">Max file size</label><div class="field"><input type="number" min="0.001" step="any" inputmode="decimal" id="limit" value="200"><div class="select"><select id="sizeUnit" data-tip="sizeUnit"><option>KB</option><option>MB</option></select><i data-i="ChevronDown"></i></div></div></div>
-</div>
-<div><div class="label" id="formats" data-t="format">File format</div>
-<div class="formats" role="group" aria-labelledby="formats">
-<button id="jpg" aria-pressed="true"><i data-i="Check"></i>JPG</button>
-<button id="png" aria-pressed="false"><i data-i="Check"></i>PNG</button>
-</div></div>
-</div>
-<div class="result">
-<div class="status" id="status" role="status"><i data-i="CircleCheck"></i><span id="stats">…</span></div>
-<button id="save" class="primary" disabled><i data-i="Download"></i><span data-t="download">Download photo</span></button>
-</div>
-</section>
-</div>
-<div class="privacy"><i data-i="ShieldCheck"></i><span data-t="private">Your photos stay on this device. All processing happens in your browser.</span></div>
-</main>
-<dialog id="modal" aria-labelledby="modalTitle">
-<div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" data-tip="close"><i data-i="X"></i></button></div>
-<div id="modalBody"></div>
-</dialog>
-<div role="status" id="toast" hidden></div>
-</body></html>
