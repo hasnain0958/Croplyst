@@ -6,7 +6,7 @@ remove:['Delete preset','Eliminar ajuste','प्रीसेट हटाएँ
 stored:['Saved in this browser. Only the settings are stored.','Se guardaron solo los ajustes en este navegador.','इस ब्राउज़र में केवल सेटिंग्स सहेजी गई हैं।'],
 unable:['Use a unique name and valid settings. Allow browser storage to save presets.','Usa un nombre único y valores válidos. Permite el almacenamiento del navegador.','अलग नाम और सही सेटिंग्स भरें। ब्राउज़र स्टोरेज की अनुमति दें।'],
 
-studio:['Photo studio','Estudio de fotos','फ़ोटो स्टूडियो'],
+studioHeading:['Croplyst Photo Studio','Estudio de fotos Croplyst','Croplyst फ़ोटो स्टूडियो'],
 intro:['Read upload rules, crop your photo and meet the file size limit for free.','Lee los requisitos, recorta tu foto y ajusta el peso del archivo gratis.','फ़ॉर्म के नियम पढ़ें, फ़ोटो क्रॉप करें और फ़ाइल का साइज़ मुफ़्त में बदलें।'],
 library:['Size library','Tamaños','फ़ोटो के आकार'],how:['How it works','Cómo funciona','कैसे काम करता है'],
 upload:['Upload photo','Subir foto','फ़ोटो चुनें'],sample:['Sample photo','Foto de ejemplo','उदाहरण फ़ोटो'],

@@ -1,7 +1,6 @@
 # Croplyst
 
-[**Open the free photo studio**](https://croplyst.dicedarena64.chatgpt.site/)
-
+[**Croplyst – Free Passport Photo Resizer & Image Compressor**](https://croplyst.vercel.app/)
 ![Croplyst with a sample portrait and the size rules for an application](dist/preview.png)
 
 A job application asks for a 35 × 45 mm photograph at 300 DPI and under 200 KB. How many pixels should you use? How much can you compress it without wasting image quality? Croplyst reads a screenshot of the rules, lets you check the numbers, then prepares a file in your browser.
