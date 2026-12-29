@@ -281,3 +281,93 @@ h1{font-size:1.34rem}
   .toolbar{padding-inline:10px}
   .tools{gap:3px}
 }
+/* Croplyst FAQ Section */
+
+.seo-faq {
+  width: 100%;
+  max-width: 1100px;
+  margin: 48px auto 60px;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+.seo-faq h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #172033;
+  margin: 0 0 20px;
+}
+
+.seo-faq details {
+  border-bottom: 1px solid #e8edf5;
+  padding: 18px 0;
+}
+
+.seo-faq details:last-child {
+  border-bottom: none;
+}
+
+.seo-faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: #25324b;
+  list-style: none;
+  line-height: 1.5;
+  transition: color 0.2s ease;
+}
+
+.seo-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.seo-faq summary::after {
+  content: "+";
+  color: #315dfc;
+  font-size: 24px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.seo-faq details[open] summary::after {
+  content: "−";
+}
+
+.seo-faq details[open] summary,
+.seo-faq summary:hover {
+  color: #315dfc;
+}
+
+.seo-faq p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #64748b;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 768px) {
+  .seo-faq {
+    padding: 20px;
+    margin: 32px auto;
+    border-radius: 16px;
+  }
+
+  .seo-faq h2 {
+    font-size: 21px;
+  }
+
+  .seo-faq summary {
+    font-size: 15px;
+  }
+
+  .seo-faq p {
+    font-size: 14px;
+  }
+}

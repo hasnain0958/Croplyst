@@ -1,112 +1,651 @@
 <!doctype html>
 <html lang="en">
+
 <head>
+
+<!-- Basic Website Settings -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f7f9fc">
-<title>Croplyst - Free AI Photo Resizer and Compressor</title>
-<meta property="og:title" content="Croplyst - Free AI Photo Resizer and Compressor">
-<meta property="og:description" content="Read the upload rules from a screenshot and prepare a photo in your browser. No account needed.">
+
+<!-- Primary SEO -->
+<title>Croplyst – Free Passport Photo Resizer &amp; Image Compressor</title>
+
+<meta name="description" content="Resize passport photos to 35x35 mm or 35x45 mm, adjust DPI and compress images to a KB limit. Free online photo editor for job applications and exams.">
+
+<meta name="author" content="MD Hasnain">
+<meta name="application-name" content="Croplyst">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="https://croplyst.vercel.app/">
+
+<!-- Google Search Console Verification -->
+<meta name="google-site-verification" content="pdbuudAF6ipcSPW2CfUTvTVRaohQv_e1z4kdk8VmeRo">
+
+<!-- Website Favicon -->
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/brand.svg">
+<link rel="apple-touch-icon" sizes="192x192" href="/favicon.png">
+<!-- Open Graph SEO -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Croplyst">
 <meta property="og:url" content="https://croplyst.vercel.app/">
+
+<meta property="og:title" content="Croplyst – Free Passport Photo Resizer &amp; Image Compressor">
+
+<meta property="og:description" content="Resize, crop and compress passport photos for job applications, exams and online forms. Extract photo requirements from screenshots using OCR. Free and private.">
+
 <meta property="og:image" content="https://croplyst.vercel.app/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Croplyst photo studio with a sample portrait, crop guides and photo size requirements">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Croplyst online passport photo resizer and image compressor">
+
+<!-- Twitter and X Preview -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Croplyst is a free AI-powered photo preparation tool. Resize, crop and compress photos for job applications, exams and online forms using OCR. No registration required.">
-<link rel="icon" href="brand.svg">
+
+<meta name="twitter:title" content="Croplyst – Free Passport Photo Resizer &amp; Image Compressor">
+
+<meta name="twitter:description" content="Prepare passport photos for job applications and exams. Resize, crop, adjust DPI and compress images for free.">
+
+<meta name="twitter:image" content="https://croplyst.vercel.app/preview.png">
+<meta name="twitter:image:alt" content="Croplyst free online photo editing studio">
+
+<!-- Font and Stylesheet -->
 <link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+
+<!-- Main JavaScript -->
 <script type="module" src="studio.mjs"></script>
-<meta name="author" content="MD Hasnain">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://croplyst.vercel.app/">
-<meta name="twitter:title" content="Croplyst - Free AI Photo Resizer and Compressor">
-<meta name="twitter:description" content="Resize, crop and compress application photos for free.">
-<meta name="twitter:image" content="https://croplyst.vercel.app/preview.png">
-<meta name="google-site-verification" content="pdbuudAF6ipcSPW2CfUTvTVRaohQv_e1z4kdk8VmeRo" />
+
+<!-- Google Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://croplyst.vercel.app/#website",
+      "name": "Croplyst",
+      "alternateName": "Croplyst Photo Studio",
+      "url": "https://croplyst.vercel.app/",
+      "description": "Free online passport photo resizer and image compressor.",
+      "inLanguage": ["en", "hi", "es"]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://croplyst.vercel.app/#application",
+      "name": "Croplyst",
+      "url": "https://croplyst.vercel.app/",
+      "description": "Free online photo preparation tool for job applications, examinations and online forms with OCR-based requirement extraction.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": ["en", "hi", "es"],
+      "image": "https://croplyst.vercel.app/preview.png",
+      "screenshot": "https://croplyst.vercel.app/preview.png",
+      "isPartOf": {
+        "@id": "https://croplyst.vercel.app/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "MD Hasnain",
+        "url": "https://github.com/hasnain0958"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR"
+      },
+      "featureList": [
+        "Passport size photo resizing",
+        "35x35 mm photo resizing",
+        "35x45 mm photo resizing",
+        "Custom image dimensions",
+        "Image compression",
+        "OCR-based photo requirement extraction",
+        "DPI and resolution adjustment",
+        "Image cropping and rotation",
+        "JPG and PNG export",
+        "Browser-based image processing",
+        "English, Hindi and Spanish language support"
+      ]
+    }
+  ]
+}
+</script>
+
 </head>
+
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="./" aria-label="Croplyst"><img src="brand.svg" alt="" width="35" height="35">Croplyst</a>
-<nav>
-<button id="home" data-t="studio" aria-current="page">Photo studio</button>
-<button class="library" data-t="library">Size library</button>
-<button id="guide" data-t="how">How it works</button>
-</nav>
-<div class="lang"><i data-i="Globe"></i><select id="language" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="hi">हिन्दी</option></select><i data-i="ChevronDown"></i></div>
-</div></header>
+
+<header>
+  <div class="wrap nav">
+
+    <a class="brand" href="./" aria-label="Croplyst">
+      <img src="brand.svg" alt="" width="35" height="35">
+      Croplyst
+    </a>
+
+    <nav>
+      <button id="home" data-t="studio" aria-current="page">
+        Photo studio
+      </button>
+
+      <button class="library" data-t="library">
+        Size library
+      </button>
+
+      <button id="guide" data-t="how">
+        How it works
+      </button>
+    </nav>
+
+    <div class="lang">
+
+      <i data-i="Globe"></i>
+
+      <select id="language" aria-label="Language">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="hi">हिन्दी</option>
+      </select>
+
+      <i data-i="ChevronDown"></i>
+
+    </div>
+
+  </div>
+</header>
+
 <main class="wrap">
-<div class="heading">
-<div><h1 data-t="studio">Photo studio</h1><p data-t="intro">Read upload rules, crop your photo and meet the file size limit for free.</p></div>
-<button class="primary upload" id="upload"><i data-i="Upload"></i><span data-t="upload">Upload photo</span></button>
-<input type="file" id="file" hidden accept="image/png,image/jpeg,image/webp">
-</div>
-<div class="layout">
-<section id="editor" aria-label="Editor">
-<div class="artboard" id="board">
-<canvas id="stage" role="img" tabindex="0" aria-label="Crop preview"></canvas>
-<div id="crop" aria-hidden="true"><div class="grid"></div><b></b><b></b><b></b><b></b></div>
-<div class="tag" id="sample"><i data-i="Image"></i><span data-t="sample">Sample photo</span></div>
-<button id="clear" class="float" data-tip="clear" hidden><i data-i="Trash2"></i></button>
-<button id="expand" class="float" data-tip="expand"><i data-i="Maximize"></i></button>
-<div class="dropTarget"><i data-i="ImagePlus"></i><span data-t="drop">Drop your photo here</span></div>
-</div>
-<div class="toolbar">
-<div class="zoom">
-<button data-tip="out" id="out"><i data-i="ZoomOut"></i></button>
-<input type="range" id="zoom" min="100" max="300" step="1" value="115" aria-label="Zoom">
-<button data-tip="in" id="in"><i data-i="ZoomIn"></i></button>
-<output for="zoom" id="zoomVal">115%</output>
-</div>
-<div class="tools">
-<button data-tip="rotate" id="rotate"><i data-i="RotateCw"></i></button>
-<button data-tip="flip" id="flip" aria-pressed="false"><i data-i="FlipHorizontal2"></i></button>
-<button data-tip="grid" id="grid" aria-pressed="false"><i data-i="Grid3X3"></i></button>
-<span class="divider"></span>
-<button data-tip="resetView" id="resetView"><i data-i="RotateCcw"></i></button>
-</div>
-</div>
+
+  <div class="heading">
+
+    <div>
+      <h1 data-t="studio">Photo studio</h1>
+
+      <p data-t="intro">
+        Read upload rules, crop your photo and meet the file size limit for free.
+      </p>
+    </div>
+
+    <button class="primary upload" id="upload">
+      <i data-i="Upload"></i>
+      <span data-t="upload">Upload photo</span>
+    </button>
+
+    <input
+      type="file"
+      id="file"
+      hidden
+      accept="image/png,image/jpeg,image/webp"
+    >
+
+  </div>
+
+  <div class="layout">
+
+    <!-- Photo Editor -->
+
+    <section id="editor" aria-label="Editor">
+
+      <div class="artboard" id="board">
+
+        <canvas
+          id="stage"
+          role="img"
+          tabindex="0"
+          aria-label="Crop preview">
+        </canvas>
+
+        <div id="crop" aria-hidden="true">
+          <div class="grid"></div>
+          <b></b>
+          <b></b>
+          <b></b>
+          <b></b>
+        </div>
+
+        <div class="tag" id="sample">
+          <i data-i="Image"></i>
+          <span data-t="sample">Sample photo</span>
+        </div>
+
+        <button
+          id="clear"
+          class="float"
+          data-tip="clear"
+          hidden>
+          <i data-i="Trash2"></i>
+        </button>
+
+        <button
+          id="expand"
+          class="float"
+          data-tip="expand">
+          <i data-i="Maximize"></i>
+        </button>
+
+        <div class="dropTarget">
+          <i data-i="ImagePlus"></i>
+          <span data-t="drop">Drop your photo here</span>
+        </div>
+
+      </div>
+
+      <!-- Photo Editing Toolbar -->
+
+      <div class="toolbar">
+
+        <div class="zoom">
+
+          <button data-tip="out" id="out">
+            <i data-i="ZoomOut"></i>
+          </button>
+
+          <input
+            type="range"
+            id="zoom"
+            min="100"
+            max="300"
+            step="1"
+            value="115"
+            aria-label="Zoom"
+          >
+
+          <button data-tip="in" id="in">
+            <i data-i="ZoomIn"></i>
+          </button>
+
+          <output for="zoom" id="zoomVal">115%</output>
+
+        </div>
+
+        <div class="tools">
+
+          <button data-tip="rotate" id="rotate">
+            <i data-i="RotateCw"></i>
+          </button>
+
+          <button
+            data-tip="flip"
+            id="flip"
+            aria-pressed="false">
+            <i data-i="FlipHorizontal2"></i>
+          </button>
+
+          <button
+            data-tip="grid"
+            id="grid"
+            aria-pressed="false">
+            <i data-i="Grid3X3"></i>
+          </button>
+
+          <span class="divider"></span>
+
+          <button data-tip="resetView" id="resetView">
+            <i data-i="RotateCcw"></i>
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Output Settings -->
+
+    <section class="settings" id="settings">
+
+      <div class="row">
+
+        <h2 data-t="settings">Output settings</h2>
+
+        <button class="textBtn" id="reset">
+          <i data-i="RotateCcw"></i>
+          <span data-t="reset">Reset</span>
+        </button>
+
+      </div>
+
+      <!-- AI OCR Feature -->
+
+      <button class="ai" id="scan">
+
+        <span class="stars">
+
+          <svg
+            viewBox="0 0 36 36"
+            width="31"
+            height="31"
+            fill="currentColor"
+            aria-hidden="true">
+
+            <path d="M15 5c.8 0 1.2.5 1.4 1.4 1.7 8.2 3.2 10 11.1 11.8 1.5.4 1.5 2.3 0 2.7-7.9 1.8-9.4 3.6-11.1 11.6-.3 1.6-2.5 1.6-2.8 0C12 24.3 10.3 22.7 2.7 21c-1.7-.4-1.7-2.4 0-2.8C10.3 16.4 12 14.6 13.6 6.4 13.8 5.5 14.2 5 15 5Z"/>
+
+            <path d="M27 1c.5 0 .8.4.9.9.7 3.8 1.9 5 5.2 5.7 1.1.2 1.1 1.5 0 1.8-3.3.7-4.5 1.9-5.2 5.5-.2 1-1.6 1-1.8 0-.7-3.6-2-4.8-5.4-5.5-1.1-.3-1.1-1.6 0-1.8 3.4-.7 4.7-1.9 5.4-5.7.1-.5.4-.9.9-.9Z"/>
+
+          </svg>
+
+        </span>
+
+        <span>
+
+          <strong data-t="scan">
+            Read requirements with AI
+          </strong>
+
+          <small data-t="scanHint">
+            Upload a screenshot or paste text
+          </small>
+
+        </span>
+
+        <i data-i="ChevronRight"></i>
+
+      </button>
+
+      <!-- Photo Settings -->
+
+      <div class="fields">
+
+        <div>
+
+          <div class="labelRow row">
+
+            <div class="label" data-t="dimensions">
+              Dimensions
+            </div>
+
+            <button class="textBtn blue library">
+              <i data-i="LayoutGrid"></i>
+              <span data-t="presets">Presets</span>
+            </button>
+
+          </div>
+
+          <div class="dimensions">
+
+            <div class="field">
+              <input
+                inputmode="decimal"
+                type="number"
+                min="0.01"
+                step="any"
+                id="width"
+                value="35"
+                data-tip="width"
+              >
+            </div>
+
+            <span class="times">×</span>
+
+            <div class="field">
+              <input
+                inputmode="decimal"
+                type="number"
+                min="0.01"
+                step="any"
+                id="height"
+                value="45"
+                data-tip="height"
+              >
+            </div>
+
+            <div class="field select">
+
+              <select id="unit" data-tip="unit">
+                <option>mm</option>
+                <option>cm</option>
+                <option>in</option>
+                <option>px</option>
+              </select>
+
+              <i data-i="ChevronDown"></i>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="pair">
+
+          <div>
+
+            <label for="dpi" data-t="resolution">
+              Resolution
+            </label>
+
+            <div class="field">
+
+              <input
+                type="number"
+                min="1"
+                max="2400"
+                inputmode="numeric"
+                id="dpi"
+                value="300"
+              >
+
+              <span>DPI</span>
+
+            </div>
+
+          </div>
+
+          <div>
+
+            <label for="limit" data-t="limit">
+              Max file size
+            </label>
+
+            <div class="field">
+
+              <input
+                type="number"
+                min="0.001"
+                step="any"
+                inputmode="decimal"
+                id="limit"
+                value="200"
+              >
+
+              <div class="select">
+
+                <select id="sizeUnit" data-tip="sizeUnit">
+                  <option>KB</option>
+                  <option>MB</option>
+                </select>
+
+                <i data-i="ChevronDown"></i>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Image Format -->
+
+        <div>
+
+          <div class="label" id="formats" data-t="format">
+            File format
+          </div>
+
+          <div
+            class="formats"
+            role="group"
+            aria-labelledby="formats">
+
+            <button id="jpg" aria-pressed="true">
+              <i data-i="Check"></i>
+              JPG
+            </button>
+
+            <button id="png" aria-pressed="false">
+              <i data-i="Check"></i>
+              PNG
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Download Section -->
+
+      <div class="result">
+
+        <div class="status" id="status" role="status">
+          <i data-i="CircleCheck"></i>
+          <span id="stats">…</span>
+        </div>
+
+        <button id="save" class="primary" disabled>
+          <i data-i="Download"></i>
+          <span data-t="download">Download photo</span>
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="privacy">
+
+    <i data-i="ShieldCheck"></i>
+
+    <span data-t="private">
+      Your photos stay on this device. All processing happens in your browser.
+    </span>
+
+  </div>
+<!-- Frequently Asked Questions -->
+
+<section class="seo-faq" lang="en">
+
+  <h2>Frequently Asked Questions</h2>
+
+  <details>
+    <summary>What is Croplyst?</summary>
+    <p>
+      Croplyst is a free online passport photo resizer and
+      image compressor that helps students and job seekers
+      prepare photographs for applications, examinations
+      and online forms.
+    </p>
+  </details>
+
+  <details>
+    <summary>How do I resize a photo to 35 × 35 mm?</summary>
+    <p>
+      Upload your photograph, select mm as the measurement
+      unit, enter 35 for both width and height, choose the
+      required resolution and download your resized photo.
+    </p>
+  </details>
+
+  <details>
+    <summary>How do I resize a passport photo to 35 × 45 mm?</summary>
+    <p>
+      Upload your photograph and set the width to 35 mm
+      and height to 45 mm. Adjust the crop and resolution
+      according to your application requirements.
+    </p>
+  </details>
+
+  <details>
+    <summary>How can I compress a photo to 50 KB or 100 KB?</summary>
+    <p>
+      Upload your image, choose JPG format and enter
+      50 KB or 100 KB in the maximum file size field.
+      Check the resulting file size before downloading.
+      Some combinations of dimensions and file size
+      limits may require further adjustments.
+    </p>
+  </details>
+
+  <details>
+    <summary>How do I convert a photo to 300 DPI?</summary>
+    <p>
+      Enter 300 in the resolution field, select the
+      required physical dimensions and download your
+      photograph. Increasing DPI alone cannot restore
+      missing image detail.
+    </p>
+  </details>
+
+  <details>
+    <summary>Can I use Croplyst for TCS and other job applications?</summary>
+    <p>
+      Yes. You can prepare photographs according to the
+      dimensions, resolution, file format and size limits
+      specified by your recruitment portal. Always check
+      the latest official requirements before submitting.
+      Croplyst is an independent tool and is not affiliated
+      with TCS or other recruitment organisations.
+    </p>
+  </details>
+
+  <details>
+    <summary>How does AI photo requirement extraction work?</summary>
+    <p>
+      Croplyst uses Optical Character Recognition (OCR)
+      to read text from screenshots and extract photo
+      requirements such as dimensions, file size and
+      resolution. Review the detected values before
+      applying them.
+    </p>
+  </details>
+
+  <details>
+    <summary>Are my photographs safe?</summary>
+    <p>
+      Croplyst processes your photographs directly in
+      your browser. Your photographs stay on your device
+      during editing.
+    </p>
+  </details>
+
+  <details>
+    <summary>Is Croplyst completely free?</summary>
+    <p>
+      Yes. Croplyst is free to use without registration,
+      subscriptions or watermarks.
+    </p>
+  </details>
+
 </section>
-<section class="settings" id="settings">
-<div class="row"><h2 data-t="settings">Output settings</h2><button class="textBtn" id="reset"><i data-i="RotateCcw"></i><span data-t="reset">Reset</span></button></div>
-<button class="ai" id="scan">
-<span class="stars"><svg viewBox="0 0 36 36" width="31" height="31" fill="currentColor" aria-hidden="true"><path d="M15 5c.8 0 1.2.5 1.4 1.4 1.7 8.2 3.2 10 11.1 11.8 1.5.4 1.5 2.3 0 2.7-7.9 1.8-9.4 3.6-11.1 11.6-.3 1.6-2.5 1.6-2.8 0C12 24.3 10.3 22.7 2.7 21c-1.7-.4-1.7-2.4 0-2.8C10.3 16.4 12 14.6 13.6 6.4 13.8 5.5 14.2 5 15 5Z"/><path d="M27 1c.5 0 .8.4.9.9.7 3.8 1.9 5 5.2 5.7 1.1.2 1.1 1.5 0 1.8-3.3.7-4.5 1.9-5.2 5.5-.2 1-1.6 1-1.8 0-.7-3.6-2-4.8-5.4-5.5-1.1-.3-1.1-1.6 0-1.8 3.4-.7 4.7-1.9 5.4-5.7.1-.5.4-.9.9-.9Z"/></svg></span>
-<span><strong data-t="scan">Read requirements with AI</strong><small data-t="scanHint">Upload a screenshot or paste text</small></span>
-<i data-i="ChevronRight"></i>
-</button>
-<div class="fields">
-<div>
-<div class="labelRow row"><div class="label" data-t="dimensions">Dimensions</div><button class="textBtn blue library"><i data-i="LayoutGrid"></i><span data-t="presets">Presets</span></button></div>
-<div class="dimensions">
-<div class="field"><input inputmode="decimal" type="number" min="0.01" step="any" id="width" value="35" data-tip="width"></div>
-<span class="times">×</span>
-<div class="field"><input inputmode="decimal" type="number" min="0.01" step="any" id="height" value="45" data-tip="height"></div>
-<div class="field select"><select id="unit" data-tip="unit"><option>mm</option><option>cm</option><option>in</option><option>px</option></select><i data-i="ChevronDown"></i></div>
-</div></div>
-<div class="pair">
-<div><label for="dpi" data-t="resolution">Resolution</label><div class="field"><input type="number" min="1" max="2400" inputmode="numeric" id="dpi" value="300"><span>DPI</span></div></div>
-<div><label for="limit" data-t="limit">Max file size</label><div class="field"><input type="number" min="0.001" step="any" inputmode="decimal" id="limit" value="200"><div class="select"><select id="sizeUnit" data-tip="sizeUnit"><option>KB</option><option>MB</option></select><i data-i="ChevronDown"></i></div></div></div>
-</div>
-<div><div class="label" id="formats" data-t="format">File format</div>
-<div class="formats" role="group" aria-labelledby="formats">
-<button id="jpg" aria-pressed="true"><i data-i="Check"></i>JPG</button>
-<button id="png" aria-pressed="false"><i data-i="Check"></i>PNG</button>
-</div></div>
-</div>
-<div class="result">
-<div class="status" id="status" role="status"><i data-i="CircleCheck"></i><span id="stats">…</span></div>
-<button id="save" class="primary" disabled><i data-i="Download"></i><span data-t="download">Download photo</span></button>
-</div>
-</section>
-</div>
-<div class="privacy"><i data-i="ShieldCheck"></i><span data-t="private">Your photos stay on this device. All processing happens in your browser.</span></div>
 </main>
+
+<!-- Popup Dialog -->
+
 <dialog id="modal" aria-labelledby="modalTitle">
-<div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" data-tip="close"><i data-i="X"></i></button></div>
-<div id="modalBody"></div>
+
+  <div class="dialogHead">
+
+    <h2 id="modalTitle"></h2>
+
+    <button id="close" data-tip="close">
+      <i data-i="X"></i>
+    </button>
+
+  </div>
+
+  <div id="modalBody"></div>
+
 </dialog>
+
 <div role="status" id="toast" hidden></div>
-</body></html>
+
+</body>
+</html>

@@ -20,7 +20,9 @@ function language(lang){
   $('stage').setAttribute('aria-label',t('stage'));
   $('editor').setAttribute('aria-label',t('studio'));
   $('settings').setAttribute('aria-label',t('settings'));
-  document.title='Croplyst | '+t('studio');
+  document.title = lang === 'en'
+  ? 'Croplyst – Free Passport Photo Resizer & Image Compressor'
+  : 'Croplyst | ' + t('studio');
 }
 $('language').onchange=()=>{
   language($('language').value);
